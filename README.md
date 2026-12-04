@@ -21,14 +21,14 @@ Contains:
   - A module that enables you to search and replace text in the response body before sending it to the client.
 
 Versions:
-Alpine <!--ALPINE_VERSION-->3.24.4<!--ALPINE_VERSION-->  
+Alpine <!--ALPINE_VERSION-->3.25.0<!--ALPINE_VERSION-->  
 NGINX <!--NGINX_VERSION-->1.31.10<!--NGINX_VERSION-->  
 ModSecurity <!--MODSECURITY_VERSION-->v3.0.17<!--MODSECURITY_VERSION-->  
 OWASP RuleSet: <!--OWASP_RULESET_VERSION-->v4.31.0<!--OWASP_RULESET_VERSION-->  
 
 **Latest Build Information:**  
-Built: <!--BUILD_DATE-->2026-11-24 01:32 UTC<!--BUILD_DATE-->  
-Reason: <!--BUILD_REASON-->Manual force build<!--BUILD_REASON-->
+Built: <!--BUILD_DATE-->2026-12-04 12:18 UTC<!--BUILD_DATE-->  
+Reason: <!--BUILD_REASON-->Alpine Linux updated from 3.24.4 to 3.25.0<!--BUILD_REASON-->
 
 Includes the following modules:
 GeoIP2
