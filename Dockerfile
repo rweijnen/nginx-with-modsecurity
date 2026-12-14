@@ -24,17 +24,22 @@ RUN apk upgrade --no-cache && \
     pkgconfig \
     bash
 
-# Source release signer: Sergey Kandaurov (https://nginx.org/keys/pluknet.key)
-# Primary fingerprint: D6786CE303D9A9022998DC6CC8464D549AF75C0A
-COPY keys/nginx-pluknet.asc /tmp/nginx-pluknet.asc
+# Source release signers (https://nginx.org/en/pgp_keys.html). A release is
+# signed by one of them; a signature by any other key fails the build.
+# Sergey Kandaurov (https://nginx.org/keys/pluknet.key)
+#   Primary fingerprint: D6786CE303D9A9022998DC6CC8464D549AF75C0A
+# Roman Arutyunyan (https://nginx.org/keys/arut.key)
+#   Primary fingerprint: 43387825DDB1BB97EC36BA5D007C8D7C15D87369
+COPY keys/nginx-pluknet.asc keys/nginx-arut.asc /tmp/
 ARG NGINX_VERSION
 RUN set -eu; \
     : "${NGINX_VERSION:?Pass --build-arg NGINX_VERSION=<version>}"; \
     archive="nginx-${NGINX_VERSION}.tar.gz"; \
     wget -O "$archive" "https://nginx.org/download/$archive"; \
     wget -O "$archive.asc" "https://nginx.org/download/$archive.asc"; \
-    gpg --batch --dearmor --output /tmp/nginx-release.gpg /tmp/nginx-pluknet.asc; \
-    gpgv --keyring /tmp/nginx-release.gpg "$archive.asc" "$archive"; \
+    gpg --batch --dearmor --output /tmp/nginx-pluknet.gpg /tmp/nginx-pluknet.asc; \
+    gpg --batch --dearmor --output /tmp/nginx-arut.gpg /tmp/nginx-arut.asc; \
+    gpgv --keyring /tmp/nginx-pluknet.gpg --keyring /tmp/nginx-arut.gpg "$archive.asc" "$archive"; \
     tar -xzf "$archive"
 
 # Perform search and replace in ngx_http_special_response.c
