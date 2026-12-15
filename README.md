@@ -23,12 +23,12 @@ Contains:
 Versions:
 Alpine <!--ALPINE_VERSION-->3.25.0<!--ALPINE_VERSION-->  
 NGINX <!--NGINX_VERSION-->1.31.11<!--NGINX_VERSION-->  
-ModSecurity <!--MODSECURITY_VERSION-->v3.0.17<!--MODSECURITY_VERSION-->  
+ModSecurity <!--MODSECURITY_VERSION-->v3.0.18<!--MODSECURITY_VERSION-->  
 OWASP RuleSet: <!--OWASP_RULESET_VERSION-->v4.31.0<!--OWASP_RULESET_VERSION-->  
 
 **Latest Build Information:**  
-Built: <!--BUILD_DATE-->2026-12-14 12:23 UTC<!--BUILD_DATE-->  
-Reason: <!--BUILD_REASON-->NGINX updated from 1.31.10 to 1.31.11<!--BUILD_REASON-->
+Built: <!--BUILD_DATE-->2026-12-15 17:13 UTC<!--BUILD_DATE-->  
+Reason: <!--BUILD_REASON-->ModSecurity updated from v3.0.17 to v3.0.18<!--BUILD_REASON-->
 
 Includes the following modules:
 GeoIP2
