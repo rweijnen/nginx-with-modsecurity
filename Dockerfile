@@ -16,6 +16,7 @@ RUN apk upgrade --no-cache && \
     linux-headers \
     libxml2-dev \
     libxslt-dev \
+    yajl-dev \
     gd-dev \
     geoip-dev \
     automake \
@@ -54,11 +55,12 @@ RUN git clone https://github.com/yaoweibin/ngx_http_substitutions_filter_module 
     git clone --depth 1 -b v3/master --single-branch https://github.com/SpiderLabs/ModSecurity && \
     git clone --depth 1 https://github.com/SpiderLabs/ModSecurity-nginx.git
 
-# Build ModSecurity
+# Build ModSecurity. --with-yajl makes JSON support mandatory: without it, every
+# request with a JSON body is rejected with a 400 (rule 200002).
 RUN cd ModSecurity && \
     git submodule update --init --recursive && \
     ./build.sh && \
-    ./configure && \
+    ./configure --with-yajl && \
     make && \
     make install
 
@@ -123,6 +125,7 @@ RUN apk upgrade --no-cache && \
     openssl \
     libxml2 \
     libxslt \
+    yajl \
     gd \
     geoip 
 
