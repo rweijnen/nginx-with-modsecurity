@@ -24,11 +24,11 @@ Versions:
 Alpine <!--ALPINE_VERSION-->3.25.1<!--ALPINE_VERSION-->  
 NGINX <!--NGINX_VERSION-->1.31.11<!--NGINX_VERSION-->  
 ModSecurity <!--MODSECURITY_VERSION-->v3.0.19<!--MODSECURITY_VERSION-->  
-OWASP RuleSet: <!--OWASP_RULESET_VERSION-->v4.31.0<!--OWASP_RULESET_VERSION-->  
+OWASP RuleSet: <!--OWASP_RULESET_VERSION-->v4.32.0<!--OWASP_RULESET_VERSION-->  
 
 **Latest Build Information:**  
-Built: <!--BUILD_DATE-->2026-12-22 04:56 UTC<!--BUILD_DATE-->  
-Reason: <!--BUILD_REASON-->ModSecurity updated from v3.0.18 to v3.0.19<!--BUILD_REASON-->
+Built: <!--BUILD_DATE-->2026-12-23 03:41 UTC<!--BUILD_DATE-->  
+Reason: <!--BUILD_REASON-->OWASP CRS updated from v4.31.0 to v4.32.0<!--BUILD_REASON-->
 
 Includes the following modules:
 GeoIP2
